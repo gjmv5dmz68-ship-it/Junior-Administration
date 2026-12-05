@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0c1426">
+    <title>Админ-центр | Кураторы младшей администрации</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header class="topbar">
+    <button class="hamburger" id="menuButton" aria-label="Открыть меню">
+        ☰
+    </button>
+
+    <div class="top-brand">
+        <div class="brand-icon">G</div>
+        <div class="brand-text">
+            <strong>АДМИН-ЦЕНТР</strong>
+            <span>МЛАДШАЯ АДМИНИСТРАЦИЯ</span>
+        </div>
+    </div>
+
+    <div class="online">
+        <span class="online-dot"></span>
+        <span>Активен</span>
+    </div>
+</header>
+
+<!-- ЗАТЕМНЕНИЕ -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- БОКОВОЕ МЕНЮ -->
+<aside class="drawer" id="drawer">
+
+    <div class="drawer-header">
+        <div class="top-brand">
+            <div class="brand-icon">G</div>
+            <div class="brand-text">
+                <strong>АДМИН-ЦЕНТР</strong>
+                <span>GRAND ACTIVITY</span>
+            </div>
+        </div>
+
+        <button class="drawer-close" id="drawerClose">×</button>
+    </div>
+
+    <div class="drawer-menu">
+
+        <div class="menu-caption">УПРАВЛЕНИЕ СОСТАВОМ</div>
+
+        <button class="menu-item active" data-tab="curators">
+            <span class="menu-icon">♙</span>
+            <span class="menu-text">
+                <strong>Кураторы</strong>
+                <small>Младшая администрация</small>
+            </span>
+        </button>
+
+        <button class="menu-item" data-tab="candidates">
+            <span class="menu-icon">♧</span>
+            <span class="menu-text">
+                <strong>Кандидаты</strong>
+                <small>На пост куратора</small>
+            </span>
+        </button>
+
+        <button class="menu-item" data-tab="lists">
+            <span class="menu-icon">☷</span>
+            <span class="menu-text">
+                <strong>Списки</strong>
+                <small>Добавление и удаление</small>
+            </span>
+        </button>
+
+    </div>
+
+    <div class="drawer-bottom">
+        <div class="feedback-icon">⚙</div>
+        <div>
+            <strong>УПРАВЛЕНИЕ</strong>
+            <small>Младшая администрация</small>
+        </div>
+    </div>
+
+</aside>
+
+<!-- ОСНОВНАЯ ЧАСТЬ -->
+<main class="container">
+
+    <section class="heading">
+        <div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div>
+        <h1>Младшая администрация</h1>
+        <p>Управление кураторами и кандидатами</p>
+    </section>
+
+    <!-- ПОИСК -->
+    <div class="search-panel">
+        <span>⌕</span>
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Поиск по нику..."
+            autocomplete="off"
+        >
+    </div>
+
+    <!-- СТАТИСТИКА -->
+    <section class="stats">
+
+        <div class="stat-card total-card">
+            <div class="stat-icon blue">♙</div>
+            <div>
+                <strong id="totalCount">0</strong>
+                <small>ВСЕГО В СПИСКЕ</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon green">✓</div>
+            <div>
+                <strong id="curatorCount">0</strong>
+                <small>КУРАТОРОВ</small>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon orange">♧</div>
+            <div>
+                <strong id="candidateCount">0</strong>
+                <small>КАНДИДАТОВ</small>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ЗАГОЛОВОК РАЗДЕЛА -->
+    <section class="section-header">
+
+        <div>
+            <div class="section-label">ТЕКУЩИЙ РАЗДЕЛ</div>
+            <h2 id="sectionTitle">Кураторы младшей администрации</h2>
+            <p id="sectionDescription">Список действующих кураторов</p>
+        </div>
+
+        <button class="add-btn hidden" id="addButton">
+            <span>＋</span> Добавить
+        </button>
+
+    </section>
+
+    <!-- СПИСОК ЛЮДЕЙ -->
+    <section class="list-container" id="listContainer">
+    </section>
+
+</main>
+
+<!-- ОКНО ДОБАВЛЕНИЯ -->
+<div class="modal-overlay hidden" id="modal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <div class="modal-label">НОВАЯ ЗАПИСЬ</div>
+                <h2>Добавить человека</h2>
+                <p>Заполните информацию о человеке</p>
+            </div>
+
+            <button class="close-btn" id="closeModal">×</button>
+        </div>
+
+        <form id="addForm">
+
+            <label for="nickname">Ник</label>
+
+            <input
+                type="text"
+                id="nickname"
+                placeholder="Введите ник..."
+                maxlength="40"
+                autocomplete="off"
+                required
+            >
+
+            <label for="personType">Кандидат/куратор</label>
+
+            <select id="personType" required>
+                <option value="candidate">Кандидат</option>
+                <option value="curator">Куратор</option>
+            </select>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-btn" id="cancelButton">
+                    Отмена
+                </button>
+
+                <button type="submit" class="save-btn">
+                    Добавить
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- УВЕДОМЛЕНИЕ -->
+<div class="toast" id="toast"></div>
+
+<footer>
+    <strong>GRAND ACTIVITY</strong>
+    <span>ADMIN PANEL © 2026</span>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
