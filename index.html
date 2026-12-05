@@ -4,221 +4,195 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0c1426">
-    <title>Админ-центр | Кураторы младшей администрации</title>
+    <title>Младшая Администрация</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- ШАПКА -->
+<div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+        <div class="auth-brand">МЛАДШАЯ <span>АДМИНИСТРАЦИЯ</span></div>
+        <div class="auth-label">ADMINISTRATION PANEL</div>
+
+        <h1 id="authTitle">Вход в систему</h1>
+        <p class="auth-description" id="authDescription">
+            Войдите, чтобы продолжить работу с панелью.
+        </p>
+
+        <form id="authForm">
+            <label for="authEmail">Электронная почта</label>
+            <input type="email" id="authEmail" placeholder="Введите почту" required>
+
+            <label for="authPassword">Пароль</label>
+            <input type="password" id="authPassword" placeholder="Введите пароль" minlength="6" required>
+
+            <button type="submit" class="auth-submit" id="authSubmit">Войти</button>
+        </form>
+
+        <button type="button" class="auth-switch" id="authSwitch">
+            Нет аккаунта? Зарегистрироваться
+        </button>
+
+        <div class="auth-message" id="authMessage"></div>
+    </div>
+</div>
+
+<div id="app" class="hidden">
+
 <header class="topbar">
-    <button class="hamburger" id="menuButton" aria-label="Открыть меню">
-        ☰
+    <button class="menu-button" id="menuButton" aria-label="Открыть меню">
+        <span></span><span></span><span></span>
     </button>
 
-    <div class="top-brand">
-        <div class="brand-icon">G</div>
-        <div class="brand-text">
-            <strong>АДМИН-ЦЕНТР</strong>
-            <span>МЛАДШАЯ АДМИНИСТРАЦИЯ</span>
-        </div>
-    </div>
+    <div class="brand">МЛАДШАЯ <span>АДМИНИСТРАЦИЯ</span></div>
+    <div class="topbar-label">ADMIN PANEL</div>
 
-    <div class="online">
-        <span class="online-dot"></span>
-        <span>Активен</span>
+    <div class="account-area">
+        <span id="userRole" class="user-role"></span>
+        <button id="logoutButton" class="logout-button">Выйти</button>
     </div>
 </header>
 
-<!-- ЗАТЕМНЕНИЕ -->
 <div class="drawer-overlay" id="drawerOverlay"></div>
 
-<!-- БОКОВОЕ МЕНЮ -->
 <aside class="drawer" id="drawer">
-
     <div class="drawer-header">
-        <div class="top-brand">
-            <div class="brand-icon">G</div>
-            <div class="brand-text">
-                <strong>АДМИН-ЦЕНТР</strong>
-                <span>GRAND ACTIVITY</span>
-            </div>
-        </div>
-
+        <div class="drawer-title">Навигация</div>
         <button class="drawer-close" id="drawerClose">×</button>
     </div>
 
-    <div class="drawer-menu">
-
-        <div class="menu-caption">УПРАВЛЕНИЕ СОСТАВОМ</div>
-
+    <nav class="drawer-menu">
         <button class="menu-item active" data-tab="curators">
-            <span class="menu-icon">♙</span>
-            <span class="menu-text">
-                <strong>Кураторы</strong>
-                <small>Младшая администрация</small>
-            </span>
+            <span class="menu-icon">♛</span>
+            Кураторы младшей администрации
         </button>
 
         <button class="menu-item" data-tab="candidates">
-            <span class="menu-icon">♧</span>
-            <span class="menu-text">
-                <strong>Кандидаты</strong>
-                <small>На пост куратора</small>
-            </span>
+            <span class="menu-icon">★</span>
+            Кандидаты на пост куратора
+        </button>
+
+        <button class="menu-item" data-tab="juniorCandidates">
+            <span class="menu-icon">◆</span>
+            Кандидаты на пост младшего администратора
         </button>
 
         <button class="menu-item" data-tab="lists">
             <span class="menu-icon">☷</span>
-            <span class="menu-text">
-                <strong>Списки</strong>
-                <small>Добавление и удаление</small>
-            </span>
+            Списки
         </button>
-
-    </div>
-
-    <div class="drawer-bottom">
-        <div class="feedback-icon">⚙</div>
-        <div>
-            <strong>УПРАВЛЕНИЕ</strong>
-            <small>Младшая администрация</small>
-        </div>
-    </div>
-
+    </nav>
 </aside>
 
-<!-- ОСНОВНАЯ ЧАСТЬ -->
 <main class="container">
 
-    <section class="heading">
-        <div class="eyebrow">ПАНЕЛЬ УПРАВЛЕНИЯ</div>
-        <h1>Младшая администрация</h1>
-        <p>Управление кураторами и кандидатами</p>
+    <section class="welcome">
+        <div class="welcome-label">GRAND ROLE PLAY</div>
+        <h1>Панель младшей администрации</h1>
+        <p>Управление составом и кандидатами</p>
     </section>
 
-    <!-- ПОИСК -->
-    <div class="search-panel">
-        <span>⌕</span>
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Поиск по нику..."
-            autocomplete="off"
-        >
-    </div>
-
-    <!-- СТАТИСТИКА -->
     <section class="stats">
-
-        <div class="stat-card total-card">
-            <div class="stat-icon blue">♙</div>
-            <div>
-                <strong id="totalCount">0</strong>
-                <small>ВСЕГО В СПИСКЕ</small>
-            </div>
+        <div class="stat-card total">
+            <div class="stat-label">Всего записей</div>
+            <div class="stat-value" id="totalCount">0</div>
+            <div class="stat-description">Общее количество</div>
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon green">✓</div>
-            <div>
-                <strong id="curatorCount">0</strong>
-                <small>КУРАТОРОВ</small>
-            </div>
+            <div class="stat-label">Кураторы</div>
+            <div class="stat-value" id="curatorCount">0</div>
+            <div class="stat-description">Действующий состав</div>
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon orange">♧</div>
+            <div class="stat-label">Кандидаты на кураторку</div>
+            <div class="stat-value" id="candidateCount">0</div>
+            <div class="stat-description">Кандидатский состав</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">Кандидаты на младшего администратора</div>
+            <div class="stat-value" id="juniorCandidateCount">0</div>
+            <div class="stat-description">Кандидатский состав</div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="section-header">
             <div>
-                <strong id="candidateCount">0</strong>
-                <small>КАНДИДАТОВ</small>
+                <div class="section-label">УПРАВЛЕНИЕ</div>
+                <h2 id="sectionTitle">Кураторы младшей администрации</h2>
+                <p id="sectionDescription">Список действующих кураторов</p>
             </div>
+
+            <button type="button" class="add-button hidden" id="addButton">
+                <span>＋</span> Добавить
+            </button>
         </div>
 
-    </section>
-
-    <!-- ЗАГОЛОВОК РАЗДЕЛА -->
-    <section class="section-header">
-
-        <div>
-            <div class="section-label">ТЕКУЩИЙ РАЗДЕЛ</div>
-            <h2 id="sectionTitle">Кураторы младшей администрации</h2>
-            <p id="sectionDescription">Список действующих кураторов</p>
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="searchInput" placeholder="Поиск по нику...">
         </div>
 
-        <button class="add-btn hidden" id="addButton">
-            <span>＋</span> Добавить
-        </button>
-
+        <div class="list-container" id="listContainer"></div>
     </section>
 
-    <!-- СПИСОК ЛЮДЕЙ -->
-    <section class="list-container" id="listContainer">
-    </section>
+    <footer>
+        МЛАДШАЯ АДМИНИСТРАЦИЯ <span>•</span> ADMINISTRATION
+    </footer>
 
 </main>
 
 <!-- ОКНО ДОБАВЛЕНИЯ -->
-<div class="modal-overlay hidden" id="modal">
-
-    <div class="modal">
+<div class="modal hidden" id="modal">
+    <div class="modal-window">
 
         <div class="modal-header">
             <div>
-                <div class="modal-label">НОВАЯ ЗАПИСЬ</div>
+                <div class="section-label">НОВАЯ ЗАПИСЬ</div>
                 <h2>Добавить человека</h2>
-                <p>Заполните информацию о человеке</p>
             </div>
-
-            <button class="close-btn" id="closeModal">×</button>
+            <button type="button" class="modal-close" id="closeModal">×</button>
         </div>
 
         <form id="addForm">
-
-            <label for="nickname">Ник</label>
-
+            <label for="nickname">Игровой ник</label>
             <input
                 type="text"
                 id="nickname"
-                placeholder="Введите ник..."
+                placeholder="Введите игровой ник"
                 maxlength="40"
-                autocomplete="off"
                 required
             >
 
-            <label for="personType">Кандидат/куратор</label>
-
+            <label for="personType">Категория</label>
             <select id="personType" required>
-                <option value="candidate">Кандидат</option>
-                <option value="curator">Куратор</option>
+                <option value="curator">Кураторы младшей администрации</option>
+                <option value="candidate">Кандидаты на пост куратора младшей администрации</option>
+                <option value="juniorCandidate">Кандидаты на пост младшего администратора</option>
             </select>
 
             <div class="modal-actions">
-
-                <button type="button" class="cancel-btn" id="cancelButton">
+                <button type="button" class="cancel-button" id="cancelButton">
                     Отмена
                 </button>
 
-                <button type="submit" class="save-btn">
+                <button type="submit" class="submit-button" id="submitAdd">
                     Добавить
                 </button>
-
             </div>
-
         </form>
 
     </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 </div>
 
-<!-- УВЕДОМЛЕНИЕ -->
-<div class="toast" id="toast"></div>
-
-<footer>
-    <strong>GRAND ACTIVITY</strong>
-    <span>ADMIN PANEL © 2026</span>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 
 </body>
